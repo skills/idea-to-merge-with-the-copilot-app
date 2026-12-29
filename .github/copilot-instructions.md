@@ -16,10 +16,8 @@ Project context Copilot should apply to every session in this repository.
 
 ## Persistence and hydration rules
 
-<!-- TODO (Step 2): add the two project rules this app depends on.
-     Replace this TODO with concrete guidance covering:
-       1. how bookmarks are persisted in the browser, and
-       2. where that browser-only code is allowed to run so the
-          static build never touches browser APIs. -->
-
-_TODO: complete the persistence and hydration rules above._
+- Persist bookmarks in the browser with `localStorage` under the
+  `mona-bookmarks` key.
+- Keep browser-only storage code behind an Astro `client:load` boundary
+  (for example, in a client script) so the static build never accesses
+  `localStorage` during SSR.
